@@ -24,7 +24,7 @@ jobs:
       checks: ${{ steps.checks.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - id: checks
         name: List the flake checks
         # One job per flake check and platform, so a new check runs here without touching
@@ -60,7 +60,7 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.checks) }}
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix build --print-build-logs --no-link '.#checks.${{ matrix.system }}.${{ matrix.check }}'
 
   fuzz:
@@ -70,7 +70,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix build --print-build-logs --no-link .#fuzz
       - uses: actions/cache/restore@v6
         with:
